@@ -1,0 +1,55 @@
+<html>
+<head>
+<title>Launcher Los Andios</title>
+<HTA:APPLICATION
+  ID="oHTA"
+  APPLICATIONNAME="LosAndiosLauncher"
+  BORDER="thin"
+  BORDERSTYLE="raised"
+  CAPTION="yes"
+  MAXIMIZEBUTTON="no"
+  MINIMIZEBUTTON="yes"
+  SHOWINTASKBAR="yes"
+  SINGLEINSTANCE="yes"
+  SYSMENU="yes"
+  VERSION="1.0"
+  WINDOWSTATE="normal"
+  SCROLL="no"
+/>
+<style>
+  body { background: #0b1020; color: #fff; font-family: Arial, sans-serif; text-align: center; margin: 0; }
+  h1 { color: #facc15; letter-spacing: 3px; margin: 25px 0 5px 0; font-size: 30px; }
+  p  { opacity: 0.7; margin: 0 0 20px 0; }
+  button {
+    display: block; width: 300px; padding: 14px; margin: 10px auto;
+    background: #1d2a4a; color: #fff; border: 1px solid #3b82f6;
+    font-size: 16px; font-weight: bold; cursor: pointer;
+  }
+  button:hover { background: #3b82f6; }
+</style>
+</head>
+<body>
+<h1>LOS ANDIOS</h1>
+<p>Choisis ton jeu</p>
+
+<button onclick="LancerJeu('Bs1.html')">Los Andios</button>
+<button onclick="LancerJeu('BS1 ultimate &eacute;dition.html')">Los Andios Ultimate Edition</button>
+
+<script language="VBScript">
+Sub LancerJeu(nomFichier)
+  Dim fso, dossier, chemin
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  dossier = fso.GetParentFolderName(fso.GetAbsolutePathName(Replace(oHTA.commandLine, """", "")))
+  chemin = dossier & "\" & nomFichier
+  If Not fso.FileExists(chemin) Then
+    MsgBox "Fichier introuvable : " & chemin & vbCrLf & vbCrLf & _
+           "Place Launcher.hta dans le meme dossier que les fichiers de jeu.", 16, "Erreur"
+    Exit Sub
+  End If
+  Set shell = CreateObject("Shell.Application")
+  shell.ShellExecute chemin, "", dossier, "open", 1
+  Self.Close
+End Sub
+</script>
+</body>
+</html>
